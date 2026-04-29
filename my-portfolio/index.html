@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이두희 | Developer & Cybersecurity</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <span class="nav-logo">&lt;DH /&gt;</span>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-content">
+      <p class="hero-greeting">안녕하세요, 저는</p>
+      <h1 class="hero-name">이두희</h1>
+      <h2 class="hero-title">
+        <span class="typed-text"></span><span class="cursor">|</span>
+      </h2>
+      <p class="hero-desc">
+        코드로 문제를 해결하고, 보안으로 세상을 지킵니다.
+      </p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+        <a href="#contact" class="btn btn-outline">연락하기</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="code-window">
+        <div class="code-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="code-filename">portfolio.py</span>
+        </div>
+        <pre class="code-body"><code><span class="c-keyword">class</span> <span class="c-class">Developer</span>:
+    <span class="c-keyword">def</span> <span class="c-func">__init__</span>(self):
+        self.name = <span class="c-str">"이두희"</span>
+        self.role = [
+            <span class="c-str">"Developer"</span>,
+            <span class="c-str">"Cybersecurity"</span>
+        ]
+        self.skills = {
+            <span class="c-str">"languages"</span>: [<span class="c-str">"Python"</span>, <span class="c-str">"Java"</span>],
+            <span class="c-str">"focus"</span>: <span class="c-str">"Security & Dev"</span>
+        }
+
+    <span class="c-keyword">def</span> <span class="c-func">passion</span>(self):
+        <span class="c-keyword">return</span> <span class="c-str">"Build. Secure. Repeat."</span>
+</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="section-inner">
+      <h2 class="section-title"><span class="accent">#</span> About Me</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            저는 <strong>개발과 사이버 보안</strong>을 함께 공부하고 있는 이두희입니다.
+            코드를 작성하는 것뿐만 아니라 그 코드가 안전하게 동작하는 것에도 관심이 많습니다.
+          </p>
+          <p>
+            현재 <strong>Python</strong>을 주력 언어로 사용하고 있으며,
+            <strong>Java</strong>를 추가로 학습 중입니다.
+            보안 취약점 분석, 시스템 보호, 그리고 안전한 소프트웨어 개발을 목표로 하고 있습니다.
+          </p>
+          <div class="about-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Java</span>
+            <span class="tag">Cybersecurity</span>
+            <span class="tag">Problem Solver</span>
+          </div>
+        </div>
+        <div class="about-stats">
+          <div class="stat-card">
+            <span class="stat-icon">🐍</span>
+            <span class="stat-label">Python</span>
+            <span class="stat-value">주력 언어</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">☕</span>
+            <span class="stat-label">Java</span>
+            <span class="stat-value">학습 중</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">🔐</span>
+            <span class="stat-label">Security</span>
+            <span class="stat-value">전문 분야</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">💻</span>
+            <span class="stat-label">Dev</span>
+            <span class="stat-value">주요 역할</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="section-inner">
+      <h2 class="section-title"><span class="accent">#</span> Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3 class="skill-cat-title">Languages</h3>
+          <div class="skill-items">
+            <div class="skill-item">
+              <div class="skill-info">
+                <span>Python</span>
+                <span>주력</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" style="width: 80%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info">
+                <span>Java</span>
+                <span>학습 중</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" style="width: 35%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3 class="skill-cat-title">Cybersecurity</h3>
+          <div class="skill-items">
+            <div class="skill-item">
+              <div class="skill-info">
+                <span>보안 분석</span>
+                <span>핵심 역량</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" style="width: 70%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info">
+                <span>취약점 연구</span>
+                <span>진행 중</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" style="width: 60%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="section-inner">
+      <h2 class="section-title"><span class="accent">#</span> Projects</h2>
+      <div class="projects-empty">
+        <div class="empty-icon">🚧</div>
+        <p>프로젝트를 준비 중입니다.</p>
+        <span>Coming Soon...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="section-inner">
+      <h2 class="section-title"><span class="accent">#</span> Contact</h2>
+      <div class="contact-wrapper">
+        <p class="contact-desc">
+          협업, 프로젝트 제안, 혹은 단순한 인사도 환영합니다.<br />
+          언제든지 연락주세요.
+        </p>
+        <a href="mailto:smartsecuritycat@gmail.com" class="btn btn-primary contact-btn">
+          이메일 보내기
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 이두희 · Designed & Built with passion</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
