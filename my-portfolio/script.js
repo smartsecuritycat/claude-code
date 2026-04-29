@@ -1,75 +1,76 @@
-// Typing animation
-const texts = ['Developer', 'Cybersecurity Expert', 'Python Developer', 'Problem Solver'];
-let textIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
+// ── TYPING ANIMATION ──
+const texts = [
+  'Developer & Cybersecurity',
+  'Python Developer',
+  'Security Researcher',
+  'Problem Solver',
+];
+let textIndex = 0, charIndex = 0, isDeleting = false;
 const typedEl = document.querySelector('.typed-text');
 
 function type() {
+  if (!typedEl) return;
   const current = texts[textIndex];
-  if (isDeleting) {
-    typedEl.textContent = current.substring(0, charIndex--);
-  } else {
-    typedEl.textContent = current.substring(0, charIndex++);
-  }
+  typedEl.textContent = isDeleting
+    ? current.substring(0, charIndex--)
+    : current.substring(0, charIndex++);
 
-  let speed = isDeleting ? 60 : 100;
+  let speed = isDeleting ? 50 : 90;
 
   if (!isDeleting && charIndex === current.length + 1) {
-    speed = 1800;
-    isDeleting = true;
+    speed = 2200; isDeleting = true;
   } else if (isDeleting && charIndex === 0) {
     isDeleting = false;
     textIndex = (textIndex + 1) % texts.length;
     speed = 400;
   }
-
   setTimeout(type, speed);
 }
-
 type();
 
-// Navbar scroll effect
+// ── NAVBAR SCROLL ──
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
-  navbar.style.boxShadow = window.scrollY > 50
-    ? '0 4px 24px rgba(0,0,0,0.4)'
-    : 'none';
+  navbar.style.borderBottomColor = window.scrollY > 50
+    ? 'rgba(0,255,136,0.15)'
+    : 'rgba(255,255,255,0.06)';
 });
 
-// Skill bar animation on scroll
-const skillFills = document.querySelectorAll('.skill-fill');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.style.width = entry.target.style.width;
+// ── SKILL BAR ANIMATION ──
+const fills = document.querySelectorAll('.skill-fill[data-width]');
+const skillObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.width = e.target.dataset.width + '%';
+      skillObserver.unobserve(e.target);
     }
   });
 }, { threshold: 0.3 });
+fills.forEach(f => skillObserver.observe(f));
 
-skillFills.forEach(fill => {
-  const target = fill.style.width;
-  fill.style.width = '0%';
-  setTimeout(() => observer.observe(fill), 100);
-  new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting) {
-      fill.style.width = target;
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
     }
-  }, { threshold: 0.3 }).observe(fill);
-});
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObserver.observe(el));
 
-// Smooth active nav highlight
+// ── ACTIVE NAV HIGHLIGHT ──
 const sections = document.querySelectorAll('section[id]');
 const navLinks = document.querySelectorAll('.nav-links a');
 
 window.addEventListener('scroll', () => {
   let current = '';
   sections.forEach(sec => {
-    if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+    if (window.scrollY >= sec.offsetTop - 80) current = sec.id;
   });
   navLinks.forEach(link => {
-    link.style.color = link.getAttribute('href') === `#${current}`
-      ? 'var(--accent)'
-      : '';
+    const isActive = link.getAttribute('href') === `#${current}`;
+    link.style.color = isActive ? 'var(--green)' : '';
   });
-});
+}, { passive: true });
